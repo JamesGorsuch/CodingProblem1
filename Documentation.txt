@@ -14,3 +14,7 @@ upwards and not just checks each column.
 
 I have made it so it can only see pixels nearby in the next column so only one line is made,
 now i need to refine the actual detection
+
+I had to swap row and column is why it was behaving so weird. got that fixed and we get a line.
+currently line starts in middle which is not the best. I also had two different things initializing
+the best pixel.
