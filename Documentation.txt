@@ -8,3 +8,9 @@ I have set up the files and github.
 I created some simple loops to run through the image and highlight the pixels it
 finds, the algorithm will not be done but this is a similar but easier problem
 that I can then refine.
+
+I have gotten it to where it makes lines on the image, I need to make sure it propogates
+upwards and not just checks each column.
+
+I have made it so it can only see pixels nearby in the next column so only one line is made,
+now i need to refine the actual detection

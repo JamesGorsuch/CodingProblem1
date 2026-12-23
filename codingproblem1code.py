@@ -6,10 +6,10 @@ pixels = np.array(image) #image is converted to numpy array
 
 print(pixels.shape) #prints the shape of the numpy array
 
-closestPixelInRow = float('inf')
+closestPixelInRow = pixels.shape[0] // 2 #initialize the closest pixel in the row to be the middle pixel of the image
 
-for col in range(pixels.shape[1]): 
-    for row in range(pixels.shape[0]): 
+for col in range(pixels.shape[1]): #iterate through each column of the image
+    for row in range(closestPixelInRow - 1, closestPixelInRow + 1): 
         if (row == 0): #if the row is the first row, set the closest pixel to the first pixel in the row
             closestPixelInRow = row
         if (pixels[row, col, 0] - pixels[row, col - 1, 0]) < pixels[closestPixelInRow, col, 0] - pixels[closestPixelInRow, col - 1, 0]: 
