@@ -6,13 +6,17 @@ pixels = np.array(image) #image is converted to numpy array
 
 print(pixels.shape) #prints the shape of the numpy array
 
-closestPixelInRow = 0
+closestPixelInRow = float('inf')
 
 for col in range(pixels.shape[1]): 
     for row in range(pixels.shape[0]): 
-        if (pixels[row, col].shape[0] - pixels[row, col - 1].shape[0]) < closestPixelInRow:
+        if (row == 0): #if the row is the first row, set the closest pixel to the first pixel in the row
             closestPixelInRow = row
-    pixels[closestPixelInRow, col] = [0, 0, 0] #change the pixel to black (testing)
+        if (pixels[row, col, 0] - pixels[row, col - 1, 0]) < pixels[closestPixelInRow, col, 0] - pixels[closestPixelInRow, col - 1, 0]: 
+            closestPixelInRow = row
+            pixels[closestPixelInRow, col] = [255, 0, 0] #change the pixel to red (testing)
+            print(f"Closest pixel in row {closestPixelInRow} for column {col} is {pixels[closestPixelInRow, col]}") #print the closest pixel in the row for the current column
+    
     
 output_image = Image.fromarray(pixels) #convert the numpy array back to an image
 output_image.save('output_image.jpg') #save the output image

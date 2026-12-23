@@ -5,3 +5,6 @@ where I am going to start.
 
 I have set up the files and github.
 
+I created some simple loops to run through the image and highlight the pixels it
+finds, the algorithm will not be done but this is a similar but easier problem
+that I can then refine.
