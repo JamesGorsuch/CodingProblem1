@@ -22,3 +22,8 @@ the best pixel.
 Right now it works exept for the comparison I am just comparing the difference in red 
 values for simplicity. Need to compare difference in all values. Maybe it would be easier
 to seperate these into different methods to be more organized aswell.
+
+I had to do lots of organizing the bug fixing because I was comparing a pixel to itself it would always win, 
+now i need to work on removing the pixel.
+
+its doing stuff, but not working. The iteration is working but it seems to be stuck on the left not following pixels.
