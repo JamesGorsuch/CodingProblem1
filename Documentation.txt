@@ -1,0 +1,7 @@
+I want to create a photo seam carver, this is a tool that finds "boring" pixels
+in an image in order to remove them and resize the image. I am very interested
+in graphic design and have made image editors in python in the past so that is 
+where I am going to start.
+
+I have set up the files and github.
+
