@@ -6,10 +6,10 @@ pixels = np.array(image) #image is converted to numpy array
 
 print(pixels.shape) #prints the shape of the numpy array
 
-def compare_pixels(row, col, BestPixelCol):
-    redDiff = abs(int(pixels[row, col, 0]) - int(pixels[row, BestPixelCol, 0]))
-    greenDiff = abs(int(pixels[row, col, 1]) - int(pixels[row, BestPixelCol, 1]))
-    blueDiff = abs(int(pixels[row, col, 2]) - int(pixels[row, BestPixelCol, 2]))
+def compare_pixels(row1, col1, col2):
+    redDiff = abs(int(pixels[row1, col1, 0]) - int(pixels[row1, col2, 0]))
+    greenDiff = abs(int(pixels[row1, col1, 1]) - int(pixels[row1, col2, 1]))
+    blueDiff = abs(int(pixels[row1, col1, 2]) - int(pixels[row1, col2, 2]))
     totalDiff = redDiff + greenDiff + blueDiff
     return totalDiff
 
@@ -24,15 +24,24 @@ for col in range(1,pixels.shape[1]):
         closestPixelInCol = col
     
 
-for row in range(pixels.shape[0]): #iterate through each column of the image
-    lowestPixelDiff = 100000 #reset the lowest pixel difference for each row
-    for col in range(closestPixelInCol - 1, closestPixelInCol + 1): #can only check the closest pixel in the column and the pixel to the left and right
+for row in range(1,pixels.shape[0]): #iterate through each row of the image
+    lowestPixelDiff = 100000 
+    
+    #area to iterate, prevent sticking to the edge
+    leftCol = max(closestPixelInCol - 1, 0) 
+    rightCol = min(closestPixelInCol + 1, pixels.shape[1] - 1)
+    
+    for col in range(leftCol, rightCol + 1): 
+        if col == closestPixelInCol: #do not compare to itself or it will always win
+            continue
         if compare_pixels(row, col, closestPixelInCol) < lowestPixelDiff:
             lowestPixelDiff = compare_pixels(row, col, closestPixelInCol)
-            closestPixelInCol = col
-            print(f"Closest pixel in row {row} for column {col} is {pixels[row, col]} with difference {lowestPixelDiff}") #print the closest pixel in the row for the current column
-                
-            pixels[row, closestPixelInCol] = [255, 0, 0] #change the pixel to red (testing)
+            bestPixelCol = col
+            
+    #update col
+    print(f"Closest pixel in row {row} is {pixels[row, bestPixelCol]} with difference {lowestPixelDiff}")
+    closestPixelInCol = bestPixelCol            
+    pixels[row, closestPixelInCol] = [255, 0, 0]
             
     
 output_image = Image.fromarray(pixels) #convert the numpy array back to an image
